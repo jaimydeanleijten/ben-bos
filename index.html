@@ -177,6 +177,11 @@ h1,h2,h3,h4{font-family:var(--kop);margin:0;line-height:1.12;color:var(--zwart)}
 .paneel .knoppen{padding:14px 20px 22px}
 .paneel .knop{flex:1 1 200px}
 @media (max-width:1120px){.menu,.kop-in>.knop{display:none}.bel{margin-left:auto}.hamburger{display:flex}}
+/* Hamburgermenu op alle schermen (homepage met alles + losse pagina's) */
+.menu{display:none!important}
+.hamburger{display:flex}
+@media (min-width:1121px){.bel{margin-left:auto}.hamburger{margin-left:10px}}
+@media (min-width:700px){.paneel{left:auto;right:max(16px,calc((100% - 1180px)/2));width:380px;border:1px solid var(--lijn);border-top:0;border-radius:0 0 18px 18px}}
 @media (max-width:420px){.bel span{display:none}.merk img{height:36px}}
 
 /* ===== Hero: tekst links, live "camera-kaart" rechts
@@ -739,13 +744,13 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
       <img src="https://allroundrioolservicebenbos.nl/wp-content/uploads/2021/11/logo-2-ars-ben-bos.jpg" width="204" height="44" alt="Logo Allround Rioolservice Ben Bos">
     </a>
     <ul class="menu">
-      <li><a href="#start" data-nav="start">Start</a></li>
-      <li><a href="#diensten" data-nav="diensten">Diensten</a></li>
-      <li><a href="#prijzen" data-nav="prijzen">Prijzen</a></li>
-      <li><a href="#over" data-nav="over">Over Ben</a></li>
-      <li><a href="#projecten" data-nav="projecten">Projecten</a></li>
-      <li><a href="#faq" data-nav="faq">FAQ</a></li>
-      <li><a href="#aanvraag" data-nav="contact">Contact</a></li>
+      <li><a href="#start" data-nav="start">Home</a></li>
+      <li><a href="#pagina-diensten" data-nav="diensten">Diensten</a></li>
+      <li><a href="#pagina-prijzen" data-nav="prijzen">Prijzen</a></li>
+      <li><a href="#pagina-over" data-nav="over">Over Ben</a></li>
+      <li><a href="#pagina-projecten" data-nav="projecten">Projecten</a></li>
+      <li><a href="#pagina-faq" data-nav="faq">FAQ</a></li>
+      <li><a href="#pagina-contact" data-nav="contact">Contact</a></li>
     </ul>
     <a class="bel" href="tel:+31622975645"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>06 22975645</span></a>
     <a class="knop vol klein" href="#aanvraag" data-soort="offerte">Laat Ben kijken</a>
@@ -753,13 +758,13 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
   </div>
   <nav class="paneel" id="paneel" aria-label="Mobiel menu">
     <ul>
-      <li><a href="#start" data-nav="start">Start</a></li>
-      <li><a href="#diensten" data-nav="diensten">Diensten</a></li>
-      <li><a href="#prijzen" data-nav="prijzen">Prijzen</a></li>
-      <li><a href="#over" data-nav="over">Over Ben</a></li>
-      <li><a href="#projecten" data-nav="projecten">Projecten</a></li>
-      <li><a href="#faq" data-nav="faq">FAQ</a></li>
-      <li><a href="#aanvraag" data-nav="contact">Contact</a></li>
+      <li><a href="#start" data-nav="start">Home</a></li>
+      <li><a href="#pagina-diensten" data-nav="diensten">Diensten</a></li>
+      <li><a href="#pagina-prijzen" data-nav="prijzen">Prijzen</a></li>
+      <li><a href="#pagina-over" data-nav="over">Over Ben</a></li>
+      <li><a href="#pagina-projecten" data-nav="projecten">Projecten</a></li>
+      <li><a href="#pagina-faq" data-nav="faq">FAQ</a></li>
+      <li><a href="#pagina-contact" data-nav="contact">Contact</a></li>
     </ul>
     <div class="knoppen"><a class="knop vol" href="#aanvraag" data-soort="offerte">Vraag een offerte aan</a><a class="knop rand" href="tel:+31622975645"><svg aria-hidden="true"><use href="#i-tel"/></svg>Bel Ben</a></div>
   </nav>
@@ -1400,46 +1405,37 @@ check();window.addEventListener('resize',check);
 b.addEventListener('click',function(){var o=k.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Minder tonen':'Lees hele review';});});})();
 </script>
 <script>
-/* Pagina's binnen één html: elke menuknop toont een eigen pagina */
+/* Home toont alles; het hamburgermenu opent losse pagina's (#pagina-...) */
 (function(){
-  var secties=[].slice.call(document.querySelectorAll('main>section[data-pagina]'));
-  if(!secties.length)return;
+  var delen=[].slice.call(document.querySelectorAll('main>[data-pagina]'));
+  if(!delen.length)return;
   document.documentElement.classList.add('js-paginas');
   var namen={start:'Riool ontstoppen en vervangen in De Meern',diensten:'Diensten',prijzen:'Prijzen',over:'Over Ben',projecten:'Projecten',contact:'Contact',faq:'Veelgestelde vragen'};
-  var basis=document.title.split('|').pop().trim();
-  function paginaVan(id){
-    if(!id||id==='top'||id==='main')return 'start';
-    var p=secties.filter(function(x){return x.dataset.pagina===id})[0]; if(p)return id;
-    var el=document.getElementById(id); if(!el)return null;
-    var s=el.closest('section[data-pagina]'); return s?s.dataset.pagina:null;
-  }
-  var huidig=null;
-  function toon(scrollDoel){
-    var id=decodeURIComponent(location.hash.slice(1));
-    var p=paginaVan(id)||'start';
+  var basis='Allround Rioolservice Ben Bos', huidig=null;
+  function deelVan(el){var s=el&&el.closest('main>[data-pagina]');return s?s.dataset.pagina:null;}
+  function zet(p){
     var eerste=null;
-    secties.forEach(function(x){var aan=x.dataset.pagina===p; x.classList.toggle('op-pagina',aan); x.classList.remove('eerste'); if(aan&&!eerste)eerste=x;});
-    if(eerste)eerste.classList.add('eerste');
-    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===p)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    document.title=(p==='start'?namen.start:namen[p])+' | '+basis;
-    var el=id?document.getElementById(id):null;
-    var naarBoven=!el||el===eerste||el.dataset.pagina===id||id==='start'||id==='top';
-    var zelfde=huidig===p;
-    if(!zelfde||naarBoven){ document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0); }
-    requestAnimationFrame(function(){
-      if(naarBoven){ window.scrollTo(0,0); }
-      else if(el){ var kb=document.getElementById('kopbalk'), off=(kb?kb.offsetHeight:0)+12; window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off, behavior: zelfde?'smooth':'auto'}); }
-      setTimeout(function(){ document.documentElement.style.scrollBehavior=''; },50);
-    });
-    huidig=p;
-    window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'));
+    delen.forEach(function(x){var aan=p==='start'||x.dataset.pagina===p;x.classList.toggle('op-pagina',aan);x.classList.remove('eerste');if(aan&&!eerste&&x.tagName==='SECTION')eerste=x;});
+    if(p!=='start'&&eerste)eerste.classList.add('eerste');
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.title=namen[p]+' | '+basis; huidig=p;
+    window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'));
   }
-  window.addEventListener('hashchange',function(){toon()});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]'); if(!a)return;
-    var h=a.getAttribute('href'); if(h==='#'||h.length<2)return;
-    if(h===location.hash){ e.preventDefault(); toon(); }
-  });
+  function naar(el,glad){var kb=document.querySelector('.kopbalk'),off=(kb?kb.offsetHeight:0)+12;
+    document.documentElement.style.scrollBehavior='auto';
+    requestAnimationFrame(function(){ if(!el)window.scrollTo(0,0); else window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:glad?'smooth':'auto'}); setTimeout(function(){document.documentElement.style.scrollBehavior='';},60);});}
+  function toon(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(id.indexOf('pagina-')===0){ var p=id.slice(7); if(!namen[p])p='start'; zet(p); window.scrollTo(0,0); naar(null); return; }
+    if(!id||id==='start'||id==='top'||id==='main'){ zet('start'); window.scrollTo(0,0); naar(null); return; }
+    var el=document.getElementById(id); if(!el){ zet('start'); naar(null); return; }
+    var d=deelVan(el);
+    if(huidig===null||huidig==='start'||!d){ var was=huidig; zet('start'); naar(el, was==='start'); return; }
+    if(d===huidig){ naar(el,true); return; }
+    zet(d); window.scrollTo(0,0); naar(el,false);
+  }
+  window.addEventListener('hashchange',toon);
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length>1&&h===location.hash){e.preventDefault();toon();}});
   toon();
 })();
 </script>
