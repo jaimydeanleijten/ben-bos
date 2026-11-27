@@ -6,12 +6,12 @@
 <!-- CONCEPT: verwijder deze robots-regel bij livegang -->
 <meta name="robots" content="noindex, nofollow">
 <title>Riool ontstoppen en vervangen in De Meern | Allround Rioolservice Ben Bos · 4,9 op Google</title>
-<meta name="description" content="Rioolservice uit De Meern (Utrecht): ontstoppen, camera-inspectie, stankonderzoek met rook, riolering vervangen en vetafscheiders. Ben komt zelf. 4,9 uit 10 Google-reviews.">
+<meta name="description" content="Rioolservice uit De Meern (Utrecht): ontstoppen, camera-inspectie, stankonderzoek met rook, riolering vervangen en vetafscheiders. Beoordeeld met een 4,9 op Google.">
 <link rel="canonical" href="https://allroundrioolservicebenbos.nl/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Allround Rioolservice Ben Bos · Uw riool is onze zorg">
-<meta property="og:description" content="Ontstoppen, camera-inspectie, stankonderzoek en riolering vervangen in De Meern en Utrecht. 4,9 uit 10 Google-reviews.">
+<meta property="og:description" content="Ontstoppen, camera-inspectie, stankonderzoek en riolering vervangen in De Meern en Utrecht. Beoordeeld met een 4,9 op Google.">
 <meta property="og:url" content="https://allroundrioolservicebenbos.nl/">
 <meta property="og:image" content="https://allroundrioolservicebenbos.nl/og-image.png">
 <meta name="theme-color" content="#192431">
@@ -157,6 +157,10 @@ h1,h2,h3,h4{font-family:var(--kop);margin:0;line-height:1.12;color:var(--zwart)}
 .menu{display:flex;gap:0;margin-left:auto;list-style:none;padding:0;margin-block:0}
 .menu a{display:block;padding:8px 10px;text-decoration:none;font:500 15px/1 var(--body);color:var(--staal);white-space:nowrap;border-bottom:2px solid transparent}
 .menu a:hover{color:var(--zwart);border-color:var(--accent)}
+.menu a[aria-current="page"]{color:var(--zwart);border-color:var(--accent);font-weight:700}
+.paneel a[aria-current="page"]{color:var(--accent-d);font-weight:700}
+.js-paginas main>section[data-pagina]:not(.op-pagina){display:none}
+.js-paginas main>section.op-pagina.eerste:not(.hero2){padding-top:clamp(48px,7vw,88px)}
 .bel{display:inline-flex;align-items:center;gap:8px;font:700 14px/1.1 var(--mono);color:var(--zwart);text-decoration:none;white-space:nowrap}
 .bel svg{width:18px;height:18px;fill:none;stroke:var(--accent-d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hamburger{display:none;width:48px;height:48px;border-radius:10px;border:1px solid var(--lijn);background:var(--wit);cursor:pointer;align-items:center;justify-content:center;flex:none}
@@ -284,7 +288,6 @@ h1,h2,h3,h4{font-family:var(--kop);margin:0;line-height:1.12;color:var(--zwart)}
 .dienst .foto img,.dienst .foto svg.ill{width:100%;height:100%;object-fit:cover}
 .dienst .badge{position:absolute;right:14px;bottom:-22px;width:50px;height:50px;border-radius:12px;background:var(--accent-d);display:grid;place-items:center;box-shadow:0 10px 18px -8px rgba(214,10,10,.7);z-index:3}
 .dienst .badge svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
 .stempel{position:absolute;left:10px;bottom:10px;z-index:3;font:700 11px var(--mono);letter-spacing:.8px;color:#FFE45C;text-shadow:0 1px 2px #000}
 .dienst .tekst{padding:28px 20px 20px;display:flex;flex-direction:column;flex:1}
 .dienst h4{font-size:19px;font-weight:800;margin-bottom:8px}
@@ -406,8 +409,10 @@ h1,h2,h3,h4{font-family:var(--kop);margin:0;line-height:1.12;color:var(--zwart)}
 .blok{padding:28px 26px}
 .blok h3{font-size:21px;font-weight:800;margin-bottom:10px}
 .blok p{color:var(--zacht);margin:0 0 12px}
-.blok ul{margin:0 0 14px;padding-left:20px;color:var(--zacht)}
-.blok li{margin:6px 0}
+.blok ul{margin:0 0 14px;padding:0;list-style:none;color:var(--zacht);display:grid;gap:12px}
+.blok li{margin:0;position:relative;padding-left:20px;line-height:1.6;text-wrap:pretty}
+.blok li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@media (max-width:640px){.blok{padding:24px 20px}.blok li{font-size:15.5px}}
 .bron{font-size:13.5px;color:var(--zacht)}
 .bron a{color:var(--accent-d)}
 .erf{margin:6px 0 16px}
@@ -428,8 +433,10 @@ h1,h2,h3,h4{font-family:var(--kop);margin:0;line-height:1.12;color:var(--zwart)}
 /* ===== Aanvraag ===== */
 .aan-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.8fr);gap:30px;align-items:start}
 .form{padding:26px;border-radius:20px;background:var(--wit);color:var(--tekst)}
-.soort{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;background:var(--tint);padding:5px;border-radius:12px}
-.soort label{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:9px;cursor:pointer;font:700 14.5px var(--body);color:var(--staal)}
+.soort{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:16px;background:var(--tint);padding:5px;border-radius:12px}
+.soort label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 14px;border-radius:9px;cursor:pointer;font:700 14.5px var(--body);line-height:1.2;color:var(--staal);white-space:nowrap}
+@media (max-width:400px){.soort label{font-size:13.5px;padding:6px 8px}}
+@media (max-width:350px){.soort{gap:4px;padding:4px}.soort label{font-size:12.5px;padding:6px 4px}}
 .soort input,.chip input{position:absolute;opacity:0;pointer-events:none}
 .soort label:has(input:checked){background:var(--zwart);color:var(--wit)}
 .soort label:has(input:focus-visible),.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
@@ -457,10 +464,11 @@ legend{font:700 14.5px var(--body);color:var(--zwart);margin-bottom:8px}
 .contact-lijst li{display:flex;gap:12px;align-items:flex-start}
 .contact-lijst .ic{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
 .contact-lijst .ic svg{width:22px;height:22px;fill:none;stroke:#FF6A6A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact-lijst a{font:700 17px var(--body);text-decoration:none;color:var(--wit);word-break:break-word}
+.contact-lijst a{font:700 17px var(--body);text-decoration:none;color:var(--wit);overflow-wrap:anywhere}
+.contact-lijst li>div{min-width:0}
 .contact-lijst small{display:block;color:rgba(255,255,255,.7);font-size:13.5px}
 @media (max-width:1060px){.aan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.contact-lijst{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.aan-grid,.contact-lijst{grid-template-columns:minmax(0,1fr)}.twee{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.aan-grid,.contact-lijst{grid-template-columns:minmax(0,1fr)}.twee{grid-template-columns:minmax(0,1fr)}.contact-lijst li{align-items:center}.contact-lijst a{display:block;font-size:15.5px;line-height:1.3}.contact-lijst small{margin-top:3px}}
 
 /* ===== Footer ===== */
 .voet{background:#0A0F15;color:rgba(255,255,255,.75);padding:56px 0 26px;font-size:15px;border-top:4px solid var(--accent)}
@@ -607,6 +615,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 /* ===== Werkboek (projecten als rapporten) ===== */
 .proj-kop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:end}
 .titel-een strong{display:inline}
+@media (max-width:640px){#h-rev strong{display:block}}
 .rapporten{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .rapport{background:#fff;border:1px solid #DCE3EA;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(15,23,33,.04)}
 .rapport header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;font:700 12px/1 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--zacht);border-bottom:1px dashed #DCE3EA}
@@ -647,7 +656,15 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 .review blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
 .review.open blockquote{-webkit-line-clamp:unset;display:block}
 .review .lees-meer{align-self:flex-start;background:none;border:0;padding:0;font:700 13.5px var(--body);color:var(--accent-d);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:640px){.r-grid{align-items:stretch}.r-grid>*{align-self:stretch;height:auto}}
+@media (max-width:640px){
+  .r-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:24px -16px 0;padding:6px 16px 18px;scroll-padding-inline:16px;scrollbar-width:none;align-items:stretch;grid-auto-rows:auto}
+  .r-grid>*{flex:0 0 84%;scroll-snap-align:start;min-width:0;align-self:stretch;height:auto}
+  .review{padding:22px 20px}
+  .review blockquote{font-size:16px;line-height:1.55;-webkit-line-clamp:7;hyphens:none;overflow-wrap:normal}
+  .review .tag{white-space:normal;line-height:1.35}
+  .review .lees-meer{text-align:left}
+  .review footer{white-space:nowrap}
+}
 
 /* Werkboek: eerst 1 uitgelicht voorbeeld */
 .rapporten:not(.alles){grid-template-columns:minmax(0,1fr)}
@@ -677,18 +694,16 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 .aan-licht .lead{color:var(--tekst)}
 .aan-licht .contact-lijst .ic{background:#fff;border-color:#CBD5DF}
 .aan-licht .contact-lijst .ic svg{stroke:var(--accent)}
-/* ===== Spoedknop mobiel ===== */
-.spoed-bel{display:none}
-@media (max-width:760px){
-  .spoed-bel{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:0 18px;height:56px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font:600 15px/1.2 var(--body);box-shadow:0 14px 30px -10px rgba(214,10,10,.6)}
-  .spoed-bel svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
-  .spoed-bel b{margin-left:auto;font:700 15px var(--mono)}
-  body{padding-bottom:84px}
-  .spoed-bel{transform:translateY(140%);transition:transform .3s ease}
-  .spoed-bel.toon{transform:none}
-}
 
-@media (max-width:760px){.cta::before{display:none}}
+@media (max-width:760px){
+  .cta::before{display:none}
+  .cta{padding:26px 22px;gap:20px}
+  .cta>div:first-child{width:100%}
+  .cta h3{font-size:clamp(21px,6vw,24px);line-height:1.2;text-wrap:balance}
+  .cta p{margin-top:8px;text-wrap:pretty}
+  .cta .knoppen{width:100%;display:flex;flex-direction:column;gap:10px}
+  .cta .knoppen .knop{width:100%;justify-content:center}
+}
 .hero-sterren{color:#FBBC04;font-size:16px;letter-spacing:1px;text-decoration:none;display:inline-block}
 </style>
 </head>
@@ -719,19 +734,18 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 
 <header class="kopbalk" id="kopbalk">
   <div class="binnen kop-in">
-    <a class="merk" href="#top" aria-label="Allround Rioolservice Ben Bos, naar boven">
+    <a class="merk" href="#start" aria-label="Allround Rioolservice Ben Bos, naar boven">
       <!-- Logo van de huidige site, ongewijzigd (logo-2-ars-ben-bos.jpg, 709×153). Hotlink: bij livegang lokaal plaatsen. -->
       <img src="https://allroundrioolservicebenbos.nl/wp-content/uploads/2021/11/logo-2-ars-ben-bos.jpg" width="204" height="44" alt="Logo Allround Rioolservice Ben Bos">
     </a>
     <ul class="menu">
-      <li><a href="#camera">Camera</a></li>
-      <li><a href="#diensten">Diensten</a></li>
-      <li><a href="#werkwijze">Werkwijze</a></li>
-      <li><a href="#prijzen">Prijzen</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#projecten">Projecten</a></li>
-      <li><a href="#werkgebied">Werkgebied</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#start" data-nav="start">Start</a></li>
+      <li><a href="#diensten" data-nav="diensten">Diensten</a></li>
+      <li><a href="#prijzen" data-nav="prijzen">Prijzen</a></li>
+      <li><a href="#over" data-nav="over">Over Ben</a></li>
+      <li><a href="#projecten" data-nav="projecten">Projecten</a></li>
+      <li><a href="#faq" data-nav="faq">FAQ</a></li>
+      <li><a href="#aanvraag" data-nav="contact">Contact</a></li>
     </ul>
     <a class="bel" href="tel:+31622975645"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>06 22975645</span></a>
     <a class="knop vol klein" href="#aanvraag" data-soort="offerte">Laat Ben kijken</a>
@@ -739,15 +753,13 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
   </div>
   <nav class="paneel" id="paneel" aria-label="Mobiel menu">
     <ul>
-      <li><a href="#camera">Camera</a></li>
-      <li><a href="#diensten">Diensten</a></li>
-      <li><a href="#werkwijze">Werkwijze</a></li>
-      <li><a href="#prijzen">Prijzen</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#projecten">Projecten</a></li>
-      <li><a href="#aanvraag">Aanvragen</a></li>
-      <li><a href="#werkgebied">Werkgebied</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#start" data-nav="start">Start</a></li>
+      <li><a href="#diensten" data-nav="diensten">Diensten</a></li>
+      <li><a href="#prijzen" data-nav="prijzen">Prijzen</a></li>
+      <li><a href="#over" data-nav="over">Over Ben</a></li>
+      <li><a href="#projecten" data-nav="projecten">Projecten</a></li>
+      <li><a href="#faq" data-nav="faq">FAQ</a></li>
+      <li><a href="#aanvraag" data-nav="contact">Contact</a></li>
     </ul>
     <div class="knoppen"><a class="knop vol" href="#aanvraag" data-soort="offerte">Vraag een offerte aan</a><a class="knop rand" href="tel:+31622975645"><svg aria-hidden="true"><use href="#i-tel"/></svg>Bel Ben</a></div>
   </nav>
@@ -759,7 +771,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 <!-- HERO: film aangeleverd door Jaimy (stockfilm, bestand 15843312.mp4, sleuf met nieuwe riolering). Geen eigen opname van Ben:
      laten goedkeuren door de eigenaar. Let op: er staat een watermerk van de stockbibliotheek in beeld, gebruik voor livegang de gelicentieerde versie.
      Poster = beeld op 1 seconde. Bij "bewegingen beperken" blijft alleen de poster staan. -->
-<section class="hero2 hero-film" aria-labelledby="h1">
+<section class="hero2 hero-film" data-pagina="start" aria-labelledby="h1">
   <video class="hf-video" id="hf-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true">
     <source src="assets/video/hero.mp4" type="video/mp4">
   </video>
@@ -777,7 +789,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
         <li><span class="rond rood" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-agenda"/></svg></span><b>Sinds 2009</b> ingeschreven bij de KvK</li>
       </ul>
       <h1 id="h1">Uw riool is<br>onze <em>zorg.</em></h1>
-      <p class="hero2-sub">Rioolservice uit De Meern. Ben komt zelf, zoekt de oorzaak en laat u <mark>meekijken onder de grond</mark>.</p>
+      <p class="hero2-sub">Rioolservice uit De Meern. Wij zoeken de oorzaak en laten u <mark>meekijken onder de grond</mark>.</p>
       <ul class="hero2-punten">
         <li><span class="ic" aria-hidden="true"><svg><use href="#i-cam"/></svg></span><span><b>Camera-inspectie:</b> u ziet wat er in de buis zit</span></li>
         <li><span class="ic" aria-hidden="true"><svg><use href="#i-rook"/></svg></span><span><b>Stankonderzoek:</b> rook laat zien waar het riool lekt</span></li>
@@ -794,7 +806,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- CAMERA: eigen camerabeelden uit de mediabibliotheek van de huidige site (met datumstempel). -->
-<section class="sectie" id="camera" aria-labelledby="h-cam">
+<section class="sectie" id="camera" data-pagina="start" aria-labelledby="h-cam">
   <div class="binnen cam">
     <div class="monitor onthul">
       <div class="scherm"><img id="cam-groot" src="https://allroundrioolservicebenbos.nl/wp-content/uploads/2021/12/Wortelgroei-in-het-riool-3.jpg" width="640" height="480" loading="lazy" alt="Camerabeeld: wortelgroei in de rioolbuis"><div class="osd" aria-hidden="true"><span><i></i>INSPECTIE</span><span id="cam-datum">08-11-2021</span></div></div>
@@ -820,14 +832,14 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 
 
 <!-- DIENSTEN -->
-<section class="sectie over-licht" id="diensten" aria-labelledby="h-diensten">
+<section class="sectie over-licht" id="diensten" data-pagina="diensten" aria-labelledby="h-diensten">
   <div class="leidingen" aria-hidden="true">
     <svg data-diepte="0.06" style="left:-60px;top:80px;width:260px" viewBox="0 0 200 200"><path d="M0 60h80a60 60 0 0 1 60 60v80"/><path d="M0 90h80a30 30 0 0 1 30 30v80"/><path d="M70 50v50M130 110h50"/></svg>
     <svg data-diepte="-0.04" style="right:-40px;top:38%;width:220px" viewBox="0 0 200 200"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="46"/><path d="M30 100H0M200 100h-30"/></svg>
     <svg data-diepte="0.08" style="left:30%;bottom:-40px;width:200px" viewBox="0 0 200 120"><path d="M0 30h200M0 70h200"/><path d="M60 20v60M140 20v60"/></svg>
   </div>
   <div class="binnen">
-    <h2 class="titel" id="h-diensten">Verstopt, gebroken<strong>of het stinkt.</strong></h2>
+    <h2 class="titel" id="h-diensten">Diensten van<strong>Ben Bos.</strong></h2>
     <p class="lead">Voor particulieren, VvE's en bedrijven. Ontstoppen met veren en hogedruk, opsporen met camera en rook, en vervangen in en rond de woning.</p>
 
     <div class="groep">
@@ -938,15 +950,11 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
       <div class="dots" data-dots></div>
     </div>
 
-    <div class="cta onthul">
-      <div><h3>Loopt het niet meer weg?</h3><p>Verstopping, stank of een riool dat vervangen moet: vertel het en Ben denkt mee.</p></div>
-      <div class="knoppen"><a class="knop licht" href="#aanvraag" data-soort="offerte">Vraag een offerte aan</a><a class="knop rand" href="#aanvraag" data-soort="vraag">Stel een vraag</a></div>
-    </div>
   </div>
 </section>
 
 <!-- WERKWIJZE -->
-<section class="sectie donker" id="werkwijze" aria-labelledby="h-werk">
+<section class="sectie donker" id="werkwijze" data-pagina="diensten" aria-labelledby="h-werk">
   <div class="binnen">
     <h2 class="titel" id="h-werk">Eerst de camera.<strong>Dan pas de schop.</strong></h2>
     <ol class="stappen" id="stappen">
@@ -960,7 +968,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- PRIJZEN -->
-<section class="sectie" id="prijzen" aria-labelledby="h-prijs">
+<section class="sectie" id="prijzen" data-pagina="prijzen" aria-labelledby="h-prijs">
   <div class="binnen">
     <h2 class="titel titel-een" id="h-prijs">De prijs hoort u <strong>vooraf.</strong></h2>
     <p class="lead">Klanten noemen het steeds: “duidelijke prijsopgave” en “heldere en eerlijke prijzen”. U weet vooraf waar u aan toe bent.</p>
@@ -975,12 +983,11 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- OVER BEN -->
-<section class="sectie over-licht" id="over" aria-labelledby="h-over">
+<section class="sectie over-licht" id="over" data-pagina="over" aria-labelledby="h-over">
   <div class="binnen over2">
     <!-- Geen portretfoto beschikbaar: de eigen bus van de huidige site. Fotoshoot met Ben (en Melvin) is advies voor later. -->
     <figure class="over2-foto onthul">
       <img id="over-foto" src="https://allroundrioolservicebenbos.nl/wp-content/uploads/2021/12/ARS-Ben-Bos-bus-v2-1024x576.jpg" width="1024" height="576" loading="lazy" alt="Achterkant van de bedrijfsbus met de tekst Stankonderzoek, Aanleggen riolering, Camera rioolinspectie">
-      <figcaption>Deze bus staat voor de deur. Ben stapt eruit.</figcaption>
     </figure>
     <div class="over2-tekst onthul">
       <h2 class="titel titel-een" id="h-over">Ben Bos <strong>komt zelf.</strong></h2>
@@ -993,13 +1000,12 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- REVIEWS: letterlijk van Google, alleen voornaam. Jaartal afgeleid van "x jaar geleden" op 11-11-2026. -->
-<section class="sectie donker" id="reviews" aria-labelledby="h-rev">
+<section class="sectie donker" id="reviews" data-pagina="over" aria-labelledby="h-rev">
   <div class="binnen">
     <div class="kop-rij">
       <div><h2 class="titel titel-een" id="h-rev">Na de inspectie <strong>een 4,9.</strong></h2></div>
-      <a class="score" href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><b>4,9</b><span><span class="sterren" role="img" aria-label="4,9 van 5 sterren">★★★★★</span><small>10 reviews · Bekijk op Google</small></span></a>
+      <a class="score" href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><b>4,9</b><span><span class="sterren" role="img" aria-label="4,9 van 5 sterren">★★★★★</span><small>Bekijk de reviews op Google</small></span></a>
     </div>
-    <p class="swipe-hint" aria-hidden="true" style="margin-top:20px">Swipe voor meer →</p>
     <div class="r-grid">
       <article class="kaart review onthul"><span class="sterren" role="img" aria-label="5 van 5 sterren">★★★★★</span><span class="tag">Reparaties en verstoppingen</span><blockquote>“Wij zijn meerdere keren geholpen door Ben en Melvin voor losstaande problemen met breuken in leidingen en verzakte leidingen (reparaties) en met het verhelpen van verstoppingen. Zonder uitzondering alleen maar positieve ervaringen: duidelijke uitleg en analyses, heldere en eerlijke prijzen, goede kwaliteit, erg servicegericht en zeer prettig en persoonlijk in de omgang.”</blockquote><button class="lees-meer" type="button" aria-expanded="false" hidden>Lees hele review</button><footer><b>Stefan</b> · <a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener">Google</a> · 2025</footer></article>
       <article class="kaart review onthul"><span class="sterren" role="img" aria-label="5 van 5 sterren">★★★★★</span><span class="tag">Camera-inspectie en reparatie</span><blockquote>“Ben en Melvin zijn zeer vakkundig. Ze hebben een camera-inspectie in onze riolering uitgevoerd en daarna de benodigde reparatie uitgevoerd. Ben en Melvin zijn vriendelijk en eerlijk. Ze laten de klant meekijken met de inspectie, leggen uit wat er zichtbaar is op de camera en wat het probleem is. Daarna voeren zij de werkzaamheden nauwgezet en vakkundig uit met het juiste gereedschap. Onze wc-bril bleek niet goed gemonteerd en Melvin heeft deze direct vastgezet met de juiste sleutel. Dank voor de uitvoering van deze werkzaamheden en het verlenen van het extra stukje service. Wij raden jullie van harte aan!”</blockquote><button class="lees-meer" type="button" aria-expanded="false" hidden>Lees hele review</button><footer><b>Kevin</b> · <a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener">Google</a> · 2023</footer></article>
@@ -1007,7 +1013,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
       <article class="kaart review onthul"><span class="sterren" role="img" aria-label="4 van 5 sterren">★★★★<span style="color:var(--grijs-l)">★</span></span><span class="tag">Prijsopgave en advies</span><blockquote>“Goed geholpen, duidelijke prijsopgave en redelijke prijs. Verder goed advies voor de toekomst en vriendelijk en direct in communicatie.”</blockquote><button class="lees-meer" type="button" aria-expanded="false" hidden>Lees hele review</button><footer><b>Stefanie</b> · <a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener">Google</a> · 2021</footer></article>
     </div>
     <div class="dots" data-dots></div>
-    <div class="alle"><a class="knop rand" href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><span class="sterren" aria-hidden="true">★★★★★</span>Lees alle 10 reviews op Google</a></div>
+    <div class="alle"><a class="knop rand" href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><span class="sterren" aria-hidden="true">★★★★★</span>Lees alle reviews op Google</a></div>
 
     <div class="cta onthul">
       <div><h3>Ook meekijken onder de grond?</h3><p>Duidelijke uitleg, een eerlijke prijs en een riool dat weer doet wat het moet doen.</p></div>
@@ -1017,7 +1023,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- PROJECTEN: eigen foto's (Google "Van eigenaar" en de mediabibliotheek van de huidige site). Tweede helft is een kopie voor de lus. -->
-<section class="projecten" id="projecten" aria-labelledby="h-proj">
+<section class="projecten" id="projecten" data-pagina="projecten" aria-labelledby="h-proj">
   <div class="binnen">
     <div class="proj-kop">
       <h2 class="titel titel-een" id="h-proj">Projecten <strong>van Ben.</strong></h2>
@@ -1095,12 +1101,12 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
       <dl><div><dt>Gezien</dt><dd>Afvoer langs de muur</dd></div><div><dt>Gedaan</dt><dd>Nieuwe pvc-aansluiting</dd></div></dl>
     </article>
     </div>
-    <button class="knop rand rapport-meer" id="rapport-meer" type="button" aria-expanded="false" aria-controls="rapporten">Toon alle 14 klussen</button>
+    <button class="knop rand rapport-meer" id="rapport-meer" type="button" aria-expanded="false" aria-controls="rapporten">Bekijk meer projecten</button>
   </div>
 </section>
 
 <!-- AANVRAAG: offerte én vraag gaan per e-mail via Netlify Forms (zelfde aanpak als E.Swaap en Van Beek voor de offerte). -->
-<section class="sectie aan-licht" id="aanvraag" aria-labelledby="h-aan">
+<section class="sectie aan-licht" id="aanvraag" data-pagina="contact" aria-labelledby="h-aan">
   <div class="binnen aan-grid">
     <div class="onthul">
       <h2 class="titel" id="h-aan">Wat merkt u?<strong>Ben komt kijken.</strong></h2>
@@ -1139,13 +1145,13 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
     </form>
     <ul class="contact-lijst onthul" id="contact">
       <li><span class="ic"><svg><use href="#i-tel"/></svg></span><div><a href="tel:+31622975645">06 22975645</a><small>Ma t/m vr 08:00 tot 16:30</small></div></li>
-      <li><span class="ic"><svg><use href="#i-mail"/></svg></span><div><a href="mailto:info@allroundrioolservicebenbos.nl">info@allroundrioolservicebenbos.nl</a><small>E-mail</small></div></li>
+      <li><span class="ic"><svg><use href="#i-mail"/></svg></span><div><a href="mailto:info@allroundrioolservicebenbos.nl">info@<wbr>allroundrioolservicebenbos.nl</a><small>E-mail</small></div></li>
       <li><span class="ic"><svg><use href="#i-pin"/></svg></span><div><a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener">De Meern</a><small>Gemeente Utrecht</small></div></li>
     </ul>
   </div>
 </section>
 <!-- WERKGEBIED EN REGELS -->
-<section class="sectie" id="werkgebied" aria-labelledby="h-gebied">
+<section class="sectie" id="werkgebied" data-pagina="contact" aria-labelledby="h-gebied">
   <div class="leidingen" aria-hidden="true">
     <svg data-diepte="0.05" style="right:-50px;top:40px;width:240px" viewBox="0 0 200 200"><path d="M200 60h-80a60 60 0 0 0-60 60v80"/><path d="M200 90h-80a30 30 0 0 0-30 30v80"/></svg>
   </div>
@@ -1173,7 +1179,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 </section>
 
 <!-- FAQ -->
-<section class="sectie donker" id="faq" aria-labelledby="h-faq">
+<section class="sectie donker" id="faq" data-pagina="faq" aria-labelledby="h-faq">
   <div class="binnen">
     <div class="center"><h2 class="titel titel-een" id="h-faq">Borrelt of stinkt het? <strong>Lees dit eerst.</strong></h2></div>
     <div class="faq">
@@ -1209,7 +1215,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
       <div><h4>Gegevens</h4><ul>
         <li>KvK 30273792</li>
         <li>Btw NL001319706.B78</li>
-        <li><a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><span class="sterren" aria-hidden="true">★</span> 4,9 op Google (10)</a></li>
+        <li><a href="https://maps.google.com/?cid=17962140184384095066" target="_blank" rel="noopener"><span class="sterren" aria-hidden="true">★</span> 4,9 op Google</a></li>
         <li><a href="https://www.facebook.com/allroundrioolservicebenbos/" target="_blank" rel="noopener">Facebook</a></li>
       </ul></div>
     </div>
@@ -1383,7 +1389,7 @@ section:not(.donker) .p-noot{background:var(--tint);color:var(--zacht)}
 
 <script>
 (function(){var b=document.getElementById('rapport-meer'),g=document.getElementById('rapporten');if(!b||!g)return;
-b.addEventListener('click',function(){var open=g.classList.toggle('alles');b.setAttribute('aria-expanded',open);b.textContent=open?'Minder tonen':'Toon alle '+g.children.length+' klussen';
+b.addEventListener('click',function(){var open=g.classList.toggle('alles');b.setAttribute('aria-expanded',open);b.textContent=open?'Minder tonen':'Bekijk meer projecten';
 g.querySelectorAll('.rapport-extra').forEach(function(x){x.classList.add('zichtbaar')});});})();
 </script>
 
@@ -1393,7 +1399,49 @@ function check(){if(k.classList.contains('open'))return;b.hidden=q.scrollHeight<
 check();window.addEventListener('resize',check);
 b.addEventListener('click',function(){var o=k.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Minder tonen':'Lees hele review';});});})();
 </script>
-<a class="spoed-bel" href="tel:+31622975645" aria-label="Bel Ben direct: 06 22975645"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Verstopt? Bel Ben direct</span><b>06 22975645</b></a>
-<script>(function(){var s=document.querySelector(".spoed-bel");if(!s)return;function t(){s.classList.toggle("toon",window.scrollY>window.innerHeight*0.8)}window.addEventListener("scroll",t,{passive:true});t();})();</script>
+<script>
+/* Pagina's binnen één html: elke menuknop toont een eigen pagina */
+(function(){
+  var secties=[].slice.call(document.querySelectorAll('main>section[data-pagina]'));
+  if(!secties.length)return;
+  document.documentElement.classList.add('js-paginas');
+  var namen={start:'Riool ontstoppen en vervangen in De Meern',diensten:'Diensten',prijzen:'Prijzen',over:'Over Ben',projecten:'Projecten',contact:'Contact',faq:'Veelgestelde vragen'};
+  var basis=document.title.split('|').pop().trim();
+  function paginaVan(id){
+    if(!id||id==='top'||id==='main')return 'start';
+    var p=secties.filter(function(x){return x.dataset.pagina===id})[0]; if(p)return id;
+    var el=document.getElementById(id); if(!el)return null;
+    var s=el.closest('section[data-pagina]'); return s?s.dataset.pagina:null;
+  }
+  var huidig=null;
+  function toon(scrollDoel){
+    var id=decodeURIComponent(location.hash.slice(1));
+    var p=paginaVan(id)||'start';
+    var eerste=null;
+    secties.forEach(function(x){var aan=x.dataset.pagina===p; x.classList.toggle('op-pagina',aan); x.classList.remove('eerste'); if(aan&&!eerste)eerste=x;});
+    if(eerste)eerste.classList.add('eerste');
+    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===p)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    document.title=(p==='start'?namen.start:namen[p])+' | '+basis;
+    var el=id?document.getElementById(id):null;
+    var naarBoven=!el||el===eerste||el.dataset.pagina===id||id==='start'||id==='top';
+    var zelfde=huidig===p;
+    if(!zelfde||naarBoven){ document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0); }
+    requestAnimationFrame(function(){
+      if(naarBoven){ window.scrollTo(0,0); }
+      else if(el){ var kb=document.getElementById('kopbalk'), off=(kb?kb.offsetHeight:0)+12; window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off, behavior: zelfde?'smooth':'auto'}); }
+      setTimeout(function(){ document.documentElement.style.scrollBehavior=''; },50);
+    });
+    huidig=p;
+    window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'));
+  }
+  window.addEventListener('hashchange',function(){toon()});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a)return;
+    var h=a.getAttribute('href'); if(h==='#'||h.length<2)return;
+    if(h===location.hash){ e.preventDefault(); toon(); }
+  });
+  toon();
+})();
+</script>
 </body>
 </html>
